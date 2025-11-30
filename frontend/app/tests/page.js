@@ -178,10 +178,46 @@ export default function TestRunnerPage() {
   }
 
   const testTypes = [
-    { id: 'age', name: 'Age Filter', icon: '👤', description: 'Filter users by age' },
-    { id: 'prefix', name: 'Prefix Search', icon: '🔍', description: 'Search by name prefix' },
-    { id: 'range', name: 'Range Query', icon: '💰', description: 'Filter by salary range' },
-    { id: 'dynamic', name: 'Dynamic Query', icon: '⚡', description: 'Build custom complex queries' },
+    {
+      id: 'age',
+      name: 'Age Filter',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      ),
+      description: 'Filter users by age'
+    },
+    {
+      id: 'prefix',
+      name: 'Prefix Search',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      ),
+      description: 'Search by name prefix'
+    },
+    {
+      id: 'range',
+      name: 'Range Query',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      description: 'Filter by salary range'
+    },
+    {
+      id: 'dynamic',
+      name: 'Dynamic Query',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      ),
+      description: 'Build custom complex queries'
+    },
   ];
 
   return (
@@ -224,7 +260,9 @@ export default function TestRunnerPage() {
                       }`}
                   >
                     <div className="flex items-start gap-3">
-                      <span className="text-2xl">{type.icon}</span>
+                      <div className={`p-2 rounded-lg ${testType === type.id ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-500 group-hover:bg-blue-50 group-hover:text-blue-500'} transition-colors`}>
+                        {type.icon}
+                      </div>
                       <div className="flex-1">
                         <div className={`font-semibold ${testType === type.id ? 'text-blue-900' : 'text-gray-900'}`}>
                           {type.name}

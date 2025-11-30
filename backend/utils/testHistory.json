@@ -932,5 +932,47 @@
       "logic": "OR"
     },
     "date": "2025-11-30T17:40:36.138Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 9026,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 9034,
+        "timestamp": "2025-11-30T17:49:00.168Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:49:00.170Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 22769,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 22770,
+        "timestamp": "2025-11-30T17:49:13.906Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:49:13.907Z"
   }
 ]
