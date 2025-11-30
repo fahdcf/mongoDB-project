@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import LocalStorageService from '../../utils/LocalStorageService';
 
 export default function ReportsPage() {
     const [history, setHistory] = useState([]);
@@ -9,18 +10,17 @@ export default function ReportsPage() {
     const [generating, setGenerating] = useState(false);
 
     useEffect(() => {
-        fetchHistory();
+        loadHistoryFromLocalStorage();
     }, []);
 
-    async function fetchHistory() {
+    function loadHistoryFromLocalStorage() {
         try {
-            const res = await fetch('/api/tests/history');
-            const data = await res.json();
-            // Ensure data is an array
-            setHistory(Array.isArray(data) ? data : []);
+            setLoading(true);
+            const historyData = LocalStorageService.getTestHistory();
+            setHistory(historyData);
         } catch (error) {
-            console.error('Failed to fetch history:', error);
-            setHistory([]); // Set to empty array on error
+            console.error('Failed to load history:', error);
+            setHistory([]);
         } finally {
             setLoading(false);
         }
@@ -31,6 +31,14 @@ export default function ReportsPage() {
             setSelectedTests(selectedTests.filter(i => i !== index));
         } else {
             setSelectedTests([...selectedTests, index]);
+        }
+    }
+
+    function clearHistory() {
+        if (confirm('Are you sure you want to clear all test history? This cannot be undone.')) {
+            LocalStorageService.clearHistory();
+            setHistory([]);
+            setSelectedTests([]);
         }
     }
 
@@ -73,107 +81,181 @@ export default function ReportsPage() {
     }
 
     return (
-        <div className="p-8 max-w-7xl mx-auto">
-            <div className="mb-8">
-                <h1 className="text-3xl font-semibold text-gray-900 mb-2">Reports</h1>
-                <p className="text-gray-600">View test history and generate PDF reports</p>
-            </div>
-
-            {loading ? (
-                <div className="text-center py-12">
-                    <p className="text-gray-500">Loading test history...</p>
-                </div>
-            ) : (
-                <>
-                    {/* Actions */}
-                    <div className="mb-6 flex justify-between items-center">
-                        <div className="text-sm text-gray-600">
-                            {selectedTests.length > 0 ? (
-                                <span>{selectedTests.length} test{selectedTests.length > 1 ? 's' : ''} selected</span>
-                            ) : (
-                                <span>Select tests to generate a report</span>
+        <div className="min-h-screen bg-gray-50">
+            <div className="p-8 w-full max-w-full mx-auto">
+                {/* Header */}
+                <div className="mb-8">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-purple-700 flex items-center justify-center shadow-lg">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 className="text-3xl font-bold text-gray-900">Reports</h1>
+                                <p className="text-gray-600 mt-1">View test history and generate PDF reports</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <button
+                                onClick={loadHistoryFromLocalStorage}
+                                className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                            >
+                                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                <span className="text-sm font-medium text-gray-700">Refresh</span>
+                            </button>
+                            {history.length > 0 && (
+                                <button
+                                    onClick={clearHistory}
+                                    className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-200 text-red-700 rounded-lg hover:bg-red-100 transition-colors"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    <span className="text-sm font-medium">Clear History</span>
+                                </button>
                             )}
                         </div>
-                        <button
-                            onClick={generatePDF}
-                            disabled={selectedTests.length === 0 || generating}
-                            className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
-                        >
-                            {generating ? 'Generating PDF...' : 'Generate PDF Report'}
-                        </button>
                     </div>
+                </div>
 
-                    {/* Test History Table */}
-                    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-                        {history.length === 0 ? (
-                            <div className="p-8 text-center">
-                                <p className="text-gray-500">No test history available yet.</p>
-                                <p className="text-sm text-gray-400 mt-2">Run some tests to see them here.</p>
-                            </div>
-                        ) : (
-                            <table className="w-full">
-                                <thead className="bg-gray-50 border-b border-gray-200">
-                                    <tr>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Select
-                                        </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Date
-                                        </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Test Type
-                                        </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Normal (ms)
-                                        </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Sharded (ms)
-                                        </th>
-                                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                            Improvement
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody className="bg-white divide-y divide-gray-200">
-                                    {history.map((test, index) => (
-                                        <tr key={index} className="hover:bg-gray-50">
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <input
-                                                    type="checkbox"
-                                                    checked={selectedTests.includes(index)}
-                                                    onChange={() => toggleTestSelection(index)}
-                                                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-                                                />
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {new Date(test.date).toLocaleString()}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 capitalize">
-                                                {test.type}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {test.stats?.normal?.executionTime || 'N/A'}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                                {test.stats?.sharded?.executionTime || 'N/A'}
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm">
-                                                {test.stats?.sharded?.improvement ? (
-                                                    <span className="text-green-600 font-medium">
-                                                        {test.stats.sharded.improvement}x
-                                                    </span>
-                                                ) : (
-                                                    'N/A'
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        )}
+                {loading ? (
+                    <div className="flex items-center justify-center py-20">
+                        <div className="text-center">
+                            <div className="w-12 h-12 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                            <p className="text-gray-500 font-medium">Loading test history...</p>
+                        </div>
                     </div>
-                </>
-            )}
+                ) : (
+                    <>
+                        {/* Actions */}
+                        <div className="mb-6 flex justify-between items-center bg-white rounded-lg border border-gray-200 px-6 py-4">
+                            <div className="text-sm text-gray-600">
+                                {selectedTests.length > 0 ? (
+                                    <span className="font-medium">{selectedTests.length} test{selectedTests.length > 1 ? 's' : ''} selected</span>
+                                ) : (
+                                    <span>Select tests to generate a report</span>
+                                )}
+                                {history.length > 0 && (
+                                    <span className="ml-4 text-gray-400">• Total: {history.length} test{history.length > 1 ? 's' : ''}</span>
+                                )}
+                            </div>
+                            <button
+                                onClick={generatePDF}
+                                disabled={selectedTests.length === 0 || generating}
+                                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-purple-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                {generating ? 'Generating PDF...' : 'Generate PDF Report'}
+                            </button>
+                        </div>
+
+                        {/* Test History Table */}
+                        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+                            {history.length === 0 ? (
+                                <div className="p-12 text-center">
+                                    <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                                        <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-2">No test history available yet</h3>
+                                    <p className="text-gray-500 text-sm max-w-sm mx-auto">Run some tests to see them here and generate PDF reports.</p>
+                                </div>
+                            ) : (
+                                <div className="overflow-x-auto">
+                                    <table className="w-full">
+                                        <thead className="bg-gray-50 border-b border-gray-200">
+                                            <tr>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Select
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Date
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Test Type
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Normal (ms)
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Sharded (ms)
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Time Diff
+                                                </th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                    Improvement
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="bg-white divide-y divide-gray-200">
+                                            {history.map((test, index) => (
+                                                <tr key={test.id || index} className="hover:bg-gray-50 transition-colors">
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={selectedTests.includes(index)}
+                                                            onChange={() => toggleTestSelection(index)}
+                                                            className="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded cursor-pointer"
+                                                        />
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                                        {new Date(test.timestamp).toLocaleString()}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 capitalize">
+                                                            {test.testType}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                        {test.normal?.executionTime || 'N/A'}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                        {test.sharded?.executionTime || 'N/A'}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                                        {test.timeDifference !== undefined ? (
+                                                            <span className={`inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold ${test.timeDifference > 0
+                                                                ? 'bg-green-50 text-green-700'
+                                                                : test.timeDifference < 0
+                                                                    ? 'bg-orange-50 text-orange-700'
+                                                                    : 'bg-gray-50 text-gray-700'
+                                                                }`}>
+                                                                {test.timeDifference > 0 ? '+' : ''}{test.timeDifference}ms
+                                                            </span>
+                                                        ) : (
+                                                            'N/A'
+                                                        )}
+                                                    </td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                                        {test.sharded?.improvement ? (
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-green-50 text-green-700 rounded-full font-semibold">
+                                                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                                                </svg>
+                                                                {test.sharded.improvement}x
+                                                            </span>
+                                                        ) : (
+                                                            'N/A'
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </div>
+                    </>
+                )}
+            </div>
         </div>
     );
 }

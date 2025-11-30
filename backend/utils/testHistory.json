@@ -54,5 +54,883 @@
       "age": 30
     },
     "date": "2025-11-29T21:34:12.926Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 4319,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 4337,
+        "timestamp": "2025-11-30T17:05:11.218Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:05:11.221Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 17339,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 17354,
+        "timestamp": "2025-11-30T17:05:24.230Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:05:24.231Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 9194,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 9202,
+        "timestamp": "2025-11-30T17:06:08.184Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:08.185Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 9711,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 9714,
+        "timestamp": "2025-11-30T17:06:08.697Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:08.698Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 137,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 141,
+        "timestamp": "2025-11-30T17:06:20.485Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:20.486Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 5751,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 5756,
+        "timestamp": "2025-11-30T17:06:26.094Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:26.095Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 90,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 92,
+        "timestamp": "2025-11-30T17:06:27.944Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:27.945Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 3945,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 3948,
+        "timestamp": "2025-11-30T17:06:31.792Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:06:31.792Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "normal": {
+        "executionTime": 5070,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 5072,
+        "timestamp": "2025-11-30T17:06:45.062Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:06:45.063Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "sharded": {
+        "executionTime": 9666,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 9678,
+        "timestamp": "2025-11-30T17:06:49.675Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:06:49.676Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "sharded": {
+        "executionTime": 5892,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 5899,
+        "timestamp": "2025-11-30T17:06:57.798Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:06:57.798Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "normal": {
+        "executionTime": 17744,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 17746,
+        "timestamp": "2025-11-30T17:07:09.647Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:07:09.648Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "sharded": {
+        "executionTime": 7662,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 7675,
+        "timestamp": "2025-11-30T17:07:24.635Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:07:24.635Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "normal": {
+        "executionTime": 15431,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 15435,
+        "timestamp": "2025-11-30T17:07:32.395Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:07:32.396Z"
+  },
+  {
+    "type": "range",
+    "stats": {
+      "sharded": {
+        "executionTime": 6815,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 6831,
+        "timestamp": "2025-11-30T17:07:42.918Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "minSalary": 50000,
+      "maxSalary": 100000
+    },
+    "date": "2025-11-30T17:07:42.919Z"
+  },
+  {
+    "type": "range",
+    "stats": {
+      "normal": {
+        "executionTime": 12960,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 12963,
+        "timestamp": "2025-11-30T17:07:49.042Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "minSalary": 50000,
+      "maxSalary": 100000
+    },
+    "date": "2025-11-30T17:07:49.042Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 5738,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 5740,
+        "timestamp": "2025-11-30T17:07:58.391Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:07:58.392Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 8057,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 8056,
+        "timestamp": "2025-11-30T17:08:00.705Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:08:00.705Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 2517,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 2523,
+        "timestamp": "2025-11-30T17:33:12.339Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:33:12.341Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 19478,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 19482,
+        "timestamp": "2025-11-30T17:33:29.296Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:33:29.297Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "normal": {
+        "executionTime": 8323,
+        "docsReturned": 8665871,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 8334,
+        "timestamp": "2025-11-30T17:36:42.934Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:36:42.937Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "sharded": {
+        "executionTime": 24002,
+        "docsReturned": 8665871,
+        "docsExamined": 8665871,
+        "keysExamined": 8665871,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 24013,
+        "timestamp": "2025-11-30T17:36:58.615Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:36:58.617Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "sharded": {
+        "executionTime": 4800,
+        "docsReturned": 8665871,
+        "docsExamined": 8665871,
+        "keysExamined": 8665871,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 4803,
+        "timestamp": "2025-11-30T17:37:10.013Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:37:10.014Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "normal": {
+        "executionTime": 27807,
+        "docsReturned": 8665871,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 27813,
+        "timestamp": "2025-11-30T17:37:33.022Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:37:33.023Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "sharded": {
+        "executionTime": 14467,
+        "docsReturned": 8665871,
+        "docsExamined": 8665871,
+        "keysExamined": 8665871,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 14492,
+        "timestamp": "2025-11-30T17:37:53.990Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:37:53.990Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "normal": {
+        "executionTime": 20537,
+        "docsReturned": 8665871,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 20548,
+        "timestamp": "2025-11-30T17:38:00.045Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        }
+      ],
+      "logic": "AND"
+    },
+    "date": "2025-11-30T17:38:00.046Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "sharded": {
+        "executionTime": 132,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 137,
+        "timestamp": "2025-11-30T17:38:08.099Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:38:08.099Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 19232,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 19238,
+        "timestamp": "2025-11-30T17:38:27.199Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-30T17:38:27.199Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "sharded": {
+        "executionTime": 10730,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 10747,
+        "timestamp": "2025-11-30T17:38:48.251Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:38:48.252Z"
+  },
+  {
+    "type": "prefix",
+    "stats": {
+      "normal": {
+        "executionTime": 15078,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 15082,
+        "timestamp": "2025-11-30T17:38:52.585Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "prefix": "Mo"
+    },
+    "date": "2025-11-30T17:38:52.586Z"
+  },
+  {
+    "type": "range",
+    "stats": {
+      "sharded": {
+        "executionTime": 9181,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 9189,
+        "timestamp": "2025-11-30T17:39:06.157Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "minSalary": 50000,
+      "maxSalary": 100000
+    },
+    "date": "2025-11-30T17:39:06.158Z"
+  },
+  {
+    "type": "range",
+    "stats": {
+      "normal": {
+        "executionTime": 20970,
+        "docsReturned": 0,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 20971,
+        "timestamp": "2025-11-30T17:39:17.938Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "minSalary": 50000,
+      "maxSalary": 100000
+    },
+    "date": "2025-11-30T17:39:17.939Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "normal": {
+        "executionTime": 10736,
+        "docsReturned": 9445647,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 10741,
+        "timestamp": "2025-11-30T17:39:58.978Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        },
+        {
+          "id": 2,
+          "field": "name",
+          "operator": "contains",
+          "value": "m",
+          "type": "text"
+        }
+      ],
+      "logic": "OR"
+    },
+    "date": "2025-11-30T17:39:58.979Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "sharded": {
+        "executionTime": 17963,
+        "docsReturned": 9445647,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 17973,
+        "timestamp": "2025-11-30T17:40:06.215Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        },
+        {
+          "id": 2,
+          "field": "name",
+          "operator": "contains",
+          "value": "m",
+          "type": "text"
+        }
+      ],
+      "logic": "OR"
+    },
+    "date": "2025-11-30T17:40:06.215Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "sharded": {
+        "executionTime": 5439,
+        "docsReturned": 9445647,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 5444,
+        "timestamp": "2025-11-30T17:40:14.647Z",
+        "dbType": "sharded"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        },
+        {
+          "id": 2,
+          "field": "name",
+          "operator": "contains",
+          "value": "m",
+          "type": "text"
+        }
+      ],
+      "logic": "OR"
+    },
+    "date": "2025-11-30T17:40:14.647Z"
+  },
+  {
+    "type": "dynamic",
+    "stats": {
+      "normal": {
+        "executionTime": 26932,
+        "docsReturned": 9445647,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "responseTime": 26933,
+        "timestamp": "2025-11-30T17:40:36.137Z",
+        "dbType": "normal"
+      }
+    },
+    "input": {
+      "conditions": [
+        {
+          "id": 1,
+          "field": "age",
+          "operator": "gt",
+          "value": "25",
+          "type": "number"
+        },
+        {
+          "id": 2,
+          "field": "name",
+          "operator": "contains",
+          "value": "m",
+          "type": "text"
+        }
+      ],
+      "logic": "OR"
+    },
+    "date": "2025-11-30T17:40:36.138Z"
   }
 ]

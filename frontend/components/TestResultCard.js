@@ -2,13 +2,62 @@
 
 import { useState } from 'react';
 
-export default function TestResultCard({ title, data, type = 'normal' }) {
+export default function TestResultCard({ title, data, type = 'normal', loading = false, timeDifference = null }) {
     const [showDetails, setShowDetails] = useState(false);
+
+    const isSharded = type === 'sharded';
+    const improvement = data?.improvement;
+
+    // Show loading state
+    if (loading) {
+        return (
+            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <div className="bg-gradient-to-r from-gray-50 to-white px-6 py-4 border-b border-gray-200">
+                    <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${isSharded ? 'bg-blue-100' : 'bg-gray-100'}`}>
+                            <svg className={`w-5 h-5 ${isSharded ? 'text-blue-600' : 'text-gray-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                            </svg>
+                        </div>
+                        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+                    </div>
+                </div>
+                <div className="p-6">
+                    <div className="flex flex-col items-center justify-center py-12">
+                        <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
+                        <p className="text-gray-600 font-medium">Waiting for response...</p>
+                        <p className="text-sm text-gray-400 mt-1">Running query on {isSharded ? 'sharded' : 'normal'} database</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     if (!data) return null;
 
-    const isSharded = type === 'sharded';
-    const improvement = data.improvement;
+    // Calculate time difference badge
+    let timeDiffBadge = null;
+    if (timeDifference !== null && timeDifference !== undefined) {
+        const absDiff = Math.abs(timeDifference);
+        const isFaster = (isSharded && timeDifference > 0) || (!isSharded && timeDifference < 0);
+        const isSlower = !isFaster;
+
+        if (absDiff > 0) {
+            timeDiffBadge = (
+                <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold ${isFaster ? 'bg-green-50 text-green-700' : 'bg-orange-50 text-orange-700'
+                    }`}>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        {isFaster ? (
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        ) : (
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                        )}
+                    </svg>
+                    <span>{isFaster ? 'Faster' : 'Slower'} by {absDiff}ms</span>
+                </div>
+            );
+        }
+    }
 
     return (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-200">
@@ -24,14 +73,17 @@ export default function TestResultCard({ title, data, type = 'normal' }) {
                         </div>
                         <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
                     </div>
-                    {improvement && (
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 rounded-full">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                            </svg>
-                            <span className="text-sm font-semibold">{improvement}x faster</span>
-                        </div>
-                    )}
+                    <div className="flex items-center gap-2">
+                        {timeDiffBadge}
+                        {improvement && (
+                            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-green-50 text-green-700 rounded-full">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                <span className="text-sm font-semibold">{improvement}x faster</span>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
 

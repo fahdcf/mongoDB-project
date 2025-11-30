@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       {/* Make body a flex container so sidebar and main sit side-by-side */}
-      <body {...bodyProps} className={inter.className + ' bg-gray-50 text-gray-900 min-h-screen flex'}>
+      <body {...bodyProps} className={inter.className + ' bg-gray-50 text-gray-900 min-h-screen'}>
         {children}
       </body>
     </html>

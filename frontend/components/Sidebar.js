@@ -47,7 +47,7 @@ export default function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <aside className="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
+        <aside className="fixed left-0 top-0 w-64 bg-white border-r border-gray-200 h-screen flex flex-col z-50">
             {/* Logo/Brand */}
             <div className="p-6 border-b border-gray-100">
                 <div className="flex items-center gap-3">
@@ -64,7 +64,7 @@ export default function Sidebar() {
             </div>
 
             {/* Navigation */}
-            <nav className="flex-1 p-3">
+            <nav className="flex-1 p-3 overflow-y-auto">
                 <ul className="space-y-1">
                     {navItems.map((item) => {
                         const isActive = pathname === item.path;

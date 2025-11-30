@@ -1,4 +1,4 @@
-import { runQueryOnBoth, saveHistory, getStats } from './dbService.js';
+import { runQueryOnBoth, runQueryOnSingle, saveHistory, getStats } from './dbService.js';
 
 export async function runBenchmarkTest(type, input) {
   // Run the test on both databases
@@ -21,12 +21,21 @@ export async function prefixTest(input) {
   return await runBenchmarkTest('prefix', input);
 }
 
+export async function runSingleTest(dbType, type, input) {
+  // Run test on single database
+  const stats = await runQueryOnSingle(dbType, type, input);
+  // Save to history (optional - could be done client-side)
+  await saveHistory(type, { [dbType]: stats }, input);
+  return stats;
+}
+
 export async function getHistory() {
   return await getStats();
 }
 
 export default {
   runBenchmarkTest,
+  runSingleTest,
   ageTest,
   rangeTest,
   prefixTest,

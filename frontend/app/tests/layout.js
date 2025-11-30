@@ -2,11 +2,11 @@ import Sidebar from '../../components/Sidebar';
 
 export default function TestsLayout({ children }) {
     return (
-        <>
+        <div className="min-h-screen w-full">
             <Sidebar />
-            <main className="flex-1 overflow-auto">
+            <main className="ml-64 w-auto">
                 {children}
             </main>
-        </>
+        </div>
     );
 }

@@ -2,12 +2,13 @@
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const data = [
-  { name: 'Normal', time: 243 },
-  { name: 'Sharded', time: 54 }
-];
+export default function ChartBar({ data }) {
+  // Default data if none provided
+  const chartData = data || [
+    { name: 'Normal', time: 0 },
+    { name: 'Sharded', time: 0 }
+  ];
 
-export default function ChartBar() {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between mb-6">
@@ -22,7 +23,7 @@ export default function ChartBar() {
         </div>
       </div>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={data}>
+        <BarChart data={chartData}>
           <XAxis
             dataKey="name"
             stroke="#94a3b8"
