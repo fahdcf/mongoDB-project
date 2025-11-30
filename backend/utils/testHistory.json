@@ -1,0 +1,58 @@
+[
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 6881,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false
+      },
+      "sharded": {
+        "executionTime": 127,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "improvement": "54.18"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-29T21:24:43.997Z"
+  },
+  {
+    "type": "age",
+    "stats": {
+      "normal": {
+        "executionTime": 12813,
+        "docsReturned": 166835,
+        "docsExamined": 10000000,
+        "keysExamined": 0,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false
+      },
+      "sharded": {
+        "executionTime": 2369,
+        "docsReturned": 166835,
+        "docsExamined": 166835,
+        "keysExamined": 166835,
+        "indexUsed": null,
+        "shards": 1,
+        "shardFiltering": false,
+        "improvement": "5.41"
+      }
+    },
+    "input": {
+      "age": 30
+    },
+    "date": "2025-11-29T21:34:12.926Z"
+  }
+]

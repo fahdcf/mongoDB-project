@@ -1,0 +1,57 @@
+services:
+  cfg1:
+    image: mongo:6.0
+    command: mongod --replSet cfgRepl --configsvr --port 27019 --bind_ip_all
+    volumes:
+      - cfg1-data:/data/db
+
+  cfg2:
+    image: mongo:6.0
+    command: mongod --replSet cfgRepl --configsvr --port 27019 --bind_ip_all
+    volumes:
+      - cfg2-data:/data/db
+
+  cfg3:
+    image: mongo:6.0
+    command: mongod --replSet cfgRepl --configsvr --port 27019 --bind_ip_all
+    volumes:
+      - cfg3-data:/data/db
+
+  shard1:
+    image: mongo:6.0
+    command: mongod --replSet shard1 --shardsvr --bind_ip_all
+    volumes:
+      - shard1-data:/data/db
+
+  shard2:
+    image: mongo:6.0
+    command: mongod --replSet shard2 --shardsvr --bind_ip_all
+    volumes:
+      - shard2-data:/data/db
+
+  shard3:
+    image: mongo:6.0
+    command: mongod --replSet shard3 --shardsvr --bind_ip_all
+    volumes:
+      - shard3-data:/data/db
+
+  mongos:
+    image: mongo:6.0
+    depends_on:
+      - cfg1
+      - cfg2
+      - cfg3
+      - shard1
+      - shard2
+      - shard3
+    command: mongos --configdb cfgRepl/cfg1:27019,cfg2:27019,cfg3:27019 --bind_ip_all --port 27017
+    ports:
+      - "27017:27017"
+
+volumes:
+  cfg1-data:
+  cfg2-data:
+  cfg3-data:
+  shard1-data:
+  shard2-data:
+  shard3-data:

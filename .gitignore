@@ -1,0 +1,91 @@
+# Node.js Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Package Lock Files (optional - uncomment if you want to track them)
+# package-lock.json
+
+# Build Outputs
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Data Files & Databases
+users.json
+data/
+db/
+configdb/
+simpledb/
+*.db
+*.sqlite
+*.sqlite3
+
+# MongoDB Data
+dump/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# PDF & Chart Outputs
+backend/pdf/*.pdf
+backend/charts/*.png
+backend/charts/*.jpg
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.DS_Store
+
+# OS Files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Temporary Files
+*.tmp
+*.temp
+.cache/
+.parcel-cache/
+
+# Next.js Specific
+.next/
+out/
+.vercel
+
+# Misc
+.turbo
+*.pem
